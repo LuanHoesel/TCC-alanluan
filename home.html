@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Página Inicial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="/css/home.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.6/main.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="icon-container" onclick="location.href='/home'" title="Tela Inicial">
+        <img src="/imagens/inicial.png" alt="Tela Inicial" />
+      </div>
+      <div class="icon-container" onclick="location.href='ocorrencia.html'">
+        <img src="imagens/ocorrencia.png" alt="Cadastrar Ocorrência" title="Cadastrar Ocorrência" />
+      </div>
+      <div class="icon-container" onclick="location.href='relatorios.html'">
+        <img src="imagens/report.png" alt="Relatórios" title="Relatórios" />
+      </div>
+      <div class="icon-container logout" onclick="location.href='/login'" title="Sair">
+        <img src="/imagens/sair.png" alt="Sair" />
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div>
+          <h1>Olá, Conselheiro João!</h1>
+          <p class="subtitle" id="subGreeting">Hoje é terça-feira, 20 de agosto de 2025</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="toggleCalendar">Expandir agenda</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="card chart">
+          <div class="card-header">
+            <h3>Gráfico de Cadastros</h3>
+          </div>
+          <div class="card-body">
+            <canvas id="chartCanvas" height="120"></canvas>
+          </div>
+        </div>
+
+        <div class="card agenda">
+          <div class="card-header">
+            <h3>Agenda</h3>
+          </div>
+          <div class="card-body">
+            <div id="calendar" class="calendar-compact"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card notices">
+        <div class="card-header">
+          <h3>Avisos</h3>
+        </div>
+        <div class="card-body">
+          <ul class="notice-list">
+            <li>📌 Reunião com diretor marcada para <b>22/01/2025 às 14h</b>.</li>
+            <li>⚠️ Atualizar dados de cadastro até <b>18/01/2025</b>.</li>
+            <li>📊 Relatório mensal disponível na seção de Relatórios.</li>
+            <li>✅ Capacitação de conselheiros no dia <b>28/01/2025</b>.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.6/main.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.6/locales-all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    const ctx = document.getElementById('chartCanvas').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+        datasets: [{
+          label: 'Cadastros',
+          data: [12, 19, 8, 15, 22, 17],
+          backgroundColor: '#4F46E5'
+        }]
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const calendarEl = document.getElementById('calendar');
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'pt-br',
+        events: [
+          { title: 'Reunião com diretor', start: '2025-01-22T14:00:00' },
+          { title: 'Prazo atualização cadastro', start: '2025-01-18' },
+          { title: 'Capacitação conselheiros', start: '2025-01-28' }
+        ]
+      });
+      calendar.render();
+    });
+  </script>
+</body>
+</html>
